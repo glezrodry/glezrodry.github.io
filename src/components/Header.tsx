@@ -1,6 +1,7 @@
 import { ArrowUpRight } from 'lucide-react';
 import { PROFILE } from '../data/profile';
 import { getSafeExternalUrl } from '../utils/urlSecurity';
+import { BrandMonogram } from './BrandMonogram';
 
 export function Header() {
   const safeLinkedIn = getSafeExternalUrl(PROFILE.linkedinUrl);
@@ -10,9 +11,10 @@ export function Header() {
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-8 px-4 py-3.5 sm:px-6 lg:px-8">
         <a
           href="#top"
-          className="font-display text-lg font-semibold tracking-tight text-slate-50 whitespace-nowrap shrink-0 hover:text-sky-300 transition-colors"
+          className="inline-flex items-center gap-2.5 font-display text-lg font-semibold tracking-tight text-slate-50 whitespace-nowrap shrink-0 hover:text-sky-300 transition-colors"
         >
-          {PROFILE.name}
+          <BrandMonogram className="h-9 w-9 shrink-0" />
+          <span>{PROFILE.name}</span>
         </a>
 
         <nav
